@@ -2,6 +2,8 @@ import { APP_NAME } from '@/appName';
 import { WORDMARK } from './wordmark';
 // Toolbar / UI icons, 20x20 line drawings.
 const ICONS: Record<string, string> = {
+  moon: 'M16.5 12.5 A7 7 0 0 1 7.5 3.5 A7 7 0 1 0 16.5 12.5 Z',
+  sun: 'M10 6 A4 4 0 1 0 10 14 A4 4 0 1 0 10 6 M10 1 V3 M10 17 V19 M1 10 H3 M17 10 H19 M3.6 3.6 L5 5 M15 15 L16.4 16.4 M3.6 16.4 L5 15 M15 5 L16.4 3.6',
   popout: 'M11 3 L17 3 L17 9 M17 3 L9 11 M14 12 L14 17 L3 17 L3 6 L8 6',
   dockin: 'M3 3 L17 3 L17 17 L3 17 Z M14 6 L7 13 M7 8 L7 13 L12 13',
   new: 'M5 2 L12 2 L16 6 L16 18 L5 18 Z M12 2 L12 6 L16 6',
@@ -61,7 +63,7 @@ export type IconName = keyof typeof ICONS;
 
 export function Icon({ name, size = 19 }: { name: string; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d={ICONS[name] ?? ''} />
     </svg>
   );

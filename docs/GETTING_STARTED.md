@@ -125,6 +125,28 @@ A value that is not a number (`--stop abc`, `--scale 0`, `--port 99999`) or an u
 never a silent default. `bspice <command> --help` prints the usage. Files may start with a UTF-8 byte-order mark
 (Notepad); folders, binary, UTF-16 and non-UTF-8 files are named as such in the error.
 
+## Qoder trong BetterSPICE Studio
+
+Mở **Qoder**, tạo Personal Access Token tại **Qoder → Account → Integrations**,
+rồi dán vào trường token trong ứng dụng. Bản Windows đầy đủ đóng gói runtime;
+không cần cài CLI riêng. Token được lưu bằng Windows Credential Manager,
+không mất khi đóng ứng dụng; token hết hạn cần thay mới.
+
+Câu hỏi và tóm tắt sơ đồ được chọn gửi sẽ được xử lý bởi Qoder. Khi yêu cầu
+sửa mạch, hãy kiểm tra đề xuất rồi chọn **Áp dụng vào sơ đồ**. Với mạch đang có,
+chọn **Gửi kèm tóm tắt sơ đồ**. Quy tắc được tải từ
+[`hdann/qoder-agent/qoder-agent.md`](https://github.com/hdann/qoder-agent/blob/main/qoder-agent.md);
+không cần cài lại phần mềm khi cập nhật hướng dẫn này.
+Xem [hướng dẫn Studio và Qoder](STUDIO-QODER.md) để biết phạm vi và cách kết nối.
+
+### Cập nhật bản Windows đang cài
+
+Giữ một bản ở `D:\BetterSPICE Việt hóa`. Sau khi lưu mạch và đóng ứng dụng,
+chạy `scripts/update-installed-windows.ps1` với bộ cài mới tại
+`D:\BetterSPICE-main\Windows-installer`. Lệnh cài đè vào đúng thư mục đã đăng ký;
+không cần gỡ bản cũ thủ công và giữ mạch, cấu hình trong thư mục người dùng.
+Nếu ứng dụng còn mở hoặc đường dẫn cài đặt khác dự kiến, lệnh dừng lại.
+
 ## 7. Connect Claude Code (MCP)
 
 ```powershell

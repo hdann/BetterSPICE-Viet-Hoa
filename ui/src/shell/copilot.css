@@ -1,0 +1,151 @@
+.app.copilot-open, .app.copilot-open.hide-side { --side-w: var(--qoder-w, clamp(300px, 29vw, 460px)); }
+.app.copilot-open > .side { display: none; }
+.copilot-toggle.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.copilot-dock {
+  position: relative; grid-area: side; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: auto;
+  border-left: 1px solid var(--rule); background: var(--surface);
+}
+.copilot-dock[hidden] { display: none; }
+.copilot-header, .copilot-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.copilot-header { flex: none; padding: 12px; border-bottom: 1px solid var(--rule); }
+.copilot-header h2 { font-size: 16px; margin: 0 0 4px; }
+.copilot-header span, .copilot-hint { color: var(--muted); }
+.copilot-header .copilot-connected { color: var(--ok); }
+.copilot-connect, .copilot-notice { margin: 0; padding: 10px 12px; overflow-wrap: anywhere; }
+.copilot-code code { font-weight: 700; user-select: all; }
+.copilot-notice { flex: none; }
+.copilot-error { color: var(--danger); }
+.copilot-feed { flex: 1; min-height: 72px; overflow: auto; padding: 12px; }
+.copilot-turn { display: grid; gap: 8px; margin-bottom: 14px; }
+.copilot-message { border: 1px solid var(--rule); border-radius: var(--radius-surface); padding: 8px 10px; background: var(--raised); }
+.copilot-message p { margin: 4px 0 0; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copilot-proposal { border: 1px solid var(--accent); border-radius: var(--radius-surface); padding: 10px; display: grid; gap: 8px; }
+.copilot-proposal p { margin: 0; }
+.copilot-proposal pre { max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copilot-compose { flex: none; display: grid; gap: 8px; padding: 12px; border-top: 1px solid var(--rule); }
+.copilot-share { display: flex; align-items: flex-start; gap: 5px; color: var(--muted); }
+.copilot-share input { accent-color: var(--accent); }
+.copilot-compose textarea { width: 100%; min-height: 58px; resize: vertical; padding: 8px; border: 1px solid var(--rule); background: var(--ground); }
+.copilot-login-options { display: grid; gap: 10px; margin-top: 18px; }
+.copilot-login-options .btn2 { width: 100%; height: auto; min-height: 40px; justify-content: center; white-space: normal; text-align: center; padding: 10px; line-height: 1.4; }
+.copilot-login-help { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.copilot-provider-icon { flex: none; font-weight: 700; font-size: 17px; }
+
+/* Animate arrivals once. Transform and opacity avoid relaying out the chat. */
+.copilot-turn, .copilot-proposal { animation: copilot-arrive 180ms ease-out both; }
+.copilot-working { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.copilot-dots { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 16px; }
+.copilot-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--ai); animation: copilot-dot 1.2s ease-in-out infinite; }
+.copilot-dots i:nth-child(2) { animation-delay: 140ms; }
+.copilot-dots i:nth-child(3) { animation-delay: 280ms; }
+.copilot-compose textarea { transition: border-color var(--motion-micro) ease, box-shadow var(--motion-micro) ease; }
+.copilot-compose textarea:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+.copilot-actions button:active:not(:disabled) { transform: translateY(1px); }
+.copilot-dock:not([hidden]) { animation: copilot-open 180ms ease-out; }
+@keyframes copilot-arrive {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes copilot-open {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes copilot-dot {
+  0%, 65%, 100% { opacity: .4; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copilot-turn, .copilot-proposal, .copilot-dock:not([hidden]), .copilot-dots i { animation: none; }
+  .copilot-compose textarea { transition: none; }
+  .copilot-actions button:active:not(:disabled) { transform: none; }
+}
+
+/* Qoder: a quiet conversation surface, with controls anchored to the composer. */
+.app .qoder-dock {
+  --ai: var(--accent-text);
+  position: relative; container-type: inline-size;
+  background: var(--surface); border-left: 1px solid var(--rule); overflow: hidden;
+  font-size: 14px; line-height: 1.6;
+}
+.app .qoder-dock > .rsz-left { width: 8px; }
+.app .qoder-dock .qoder-header { padding: 20px 18px 16px; min-height: 80px; border-bottom: 0; align-items: flex-start; }
+.app .qoder-dock .qoder-header h2 { margin: 0 0 4px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.app .qoder-dock .qoder-header span { font-size: 11px; }
+.app .qoder-dock .copilot-header-actions { gap: 2px; }
+.qoder-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 9px; color: var(--muted); background: transparent; cursor: pointer; }
+.qoder-icon:hover:not(:disabled), .qoder-icon[aria-expanded="true"] { color: var(--text); background: var(--raised); }
+.qoder-icon:active:not(:disabled) { background: var(--rule); }
+.qoder-icon:disabled { opacity: .4; cursor: default; }
+.qoder-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.app .qoder-dock .copilot-feed { padding: 8px 20px 20px; scroll-padding-block: 16px; }
+.app .qoder-dock .copilot-turn { gap: 20px; margin-bottom: 28px; }
+.app .qoder-dock .copilot-message { padding: 0; background: transparent; border: 0; border-radius: 0; }
+.app .qoder-dock .copilot-message p { margin: 0; font-size: 14px; line-height: 1.8; }
+.app .qoder-dock .qoder-user:first-child { justify-self: end; max-width: 92%; margin-left: 24px; padding: 12px 16px; background: var(--raised); border-radius: 12px 12px 4px 12px; }
+.app .qoder-dock .qoder-answer { min-width: 0; }
+.app .qoder-dock .qoder-copy { margin: 8px 0 0 -7px; width: 30px; height: 30px; }
+.qoder-welcome { display: grid; justify-items: start; gap: 12px; padding: 32px 0 28px; }
+.qoder-welcome h3 { margin: 0; font-size: 23px; font-weight: 500; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+.qoder-welcome p { margin: 0; color: var(--muted); line-height: 1.7; }
+.qoder-orbit { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 14px; color: var(--ai); background: color-mix(in srgb, var(--ai) 9%, var(--surface)); }
+.qoder-orbit svg { width: 24px; height: 24px; }
+.qoder-suggestions { display: grid; gap: 8px; width: 100%; margin-top: 12px; }
+.qoder-suggestions button { padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: transparent; text-align: left; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.qoder-suggestions button:hover { background: var(--raised); color: var(--text); }
+.app .qoder-dock .copilot-compose { margin: 0; padding: 12px 16px 10px; border: 0; border-radius: 0; box-shadow: none; gap: 9px; background: var(--surface); }
+.app .qoder-dock .copilot-share { padding-inline: 4px; align-items: center; font-size: 11px; }
+.app .qoder-dock .copilot-share input { margin: 0; width: 14px; height: 14px; }
+.qoder-composer-box { padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); box-shadow: 0 3px 12px color-mix(in srgb, var(--text) 5%, transparent); transition: border-color var(--motion-micro) ease, box-shadow var(--motion-micro) ease; }
+.qoder-composer-box:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 12%, transparent); }
+.app .qoder-dock .copilot-compose textarea { display: block; min-height: 68px; max-height: 22vh; padding: 0 2px 8px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 14px; line-height: 1.6; resize: vertical; }
+.app .qoder-dock .copilot-compose textarea:focus-visible { outline: none; box-shadow: none; }
+.app .qoder-dock .qoder-compose-tools { gap: 6px; }
+.qoder-link { min-height: 30px; padding: 2px 0; border: 0; background: transparent; color: var(--ai); text-align: left; font-size: 12px; cursor: pointer; }
+.qoder-link:hover:not(:disabled) { text-decoration: underline; }
+.qoder-link:disabled { color: var(--faint); cursor: default; }
+.qoder-shortcut { flex: none; color: var(--faint); font-size: 10px; white-space: nowrap; }
+.qoder-send { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); cursor: pointer; transition: opacity var(--motion-micro) ease; }
+.qoder-send:hover:not(:disabled) { opacity: .85; }
+.qoder-send:disabled { background: var(--raised); color: var(--faint); cursor: default; }
+.qoder-disclaimer { margin: 0 4px; color: var(--muted); text-align: center; font-size: 10px; line-height: 1.5; }
+.app .qoder-dock .copilot-proposal { border-color: color-mix(in srgb, var(--ai) 45%, var(--rule)); border-radius: 14px; padding: 16px; background: color-mix(in srgb, var(--ai) 4%, var(--surface)); }
+.app .qoder-dock .copilot-proposal p { line-height: 1.65; }
+.app .qoder-dock .copilot-proposal .copilot-actions { flex-wrap: wrap; justify-content: end; }
+.app .qoder-dock .copilot-actions .btn2 { white-space: normal; height: auto; min-height: 34px; }
+.app .qoder-dock .copilot-notice { padding: 10px 18px; font-size: 12px; line-height: 1.6; }
+.app .qoder-dock .copilot-error { border-bottom: 0; background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }
+.app .qoder-dock .qoder-account { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 24px; }
+.qoder-token-form { display: grid; gap: 12px; padding: 20px; background: var(--ground); border: 1px solid var(--rule); border-radius: 16px; }
+.qoder-token-form h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.qoder-token-form p { margin: 0; font-size: 12px; color: var(--muted); }
+.qoder-token-form label { font-size: 12px; font-weight: 500; }
+.qoder-token-form input { width: 100%; min-width: 0; height: 38px; border: 1px solid var(--rule); border-radius: 8px; padding-inline: 10px; background: var(--surface); color: var(--text); }
+.qoder-token-form .btn2 { height: auto; min-height: 38px; padding: 8px 12px; white-space: normal; }
+.qoder-settings { flex: none; margin: 0 16px 8px; padding: 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--ground); }
+.qoder-settings p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+.qoder-settings .btn2 { height: auto; min-height: 32px; white-space: normal; text-align: left; }
+.qoder-model-row { display: flex; align-items: center; gap: 2px; min-width: 0; max-width: 158px; flex: 0 1 158px; margin-left: auto; }
+.qoder-model-row select { flex: 1; min-width: 0; max-width: 100%; height: 28px; padding: 0 3px; border: 0; border-radius: 7px; background: transparent; font-size: 11px; text-overflow: ellipsis; }
+.qoder-model-row select:hover:not(:disabled) { background: var(--raised); }
+.qoder-model-row .qoder-icon { width: 24px; height: 28px; }
+.qoder-model-row .qoder-icon svg { width: 14px; height: 14px; }
+.qoder-model-error { margin: 0 4px; font-size: 11px; line-height: 1.5; color: var(--danger); }
+.qoder-working { display: flex; align-items: center; gap: 10px; padding: 4px; color: var(--muted); font-size: 13px; }
+.qoder-working small { display: block; margin-top: 3px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.qoder-work-time { color: var(--muted); font-size: 11px; padding-inline: 4px; }
+.qoder-chat-error { margin: 0; padding: 12px; border-radius: 10px; color: var(--danger); background: color-mix(in srgb, var(--danger) 6%, var(--surface)); font-size: 12px; line-height: 1.65; }
+@container (max-width: 300px) {
+  .app .qoder-dock .qoder-header { padding: 14px 12px 10px; min-height: 60px; }
+  .app .qoder-dock .copilot-feed { padding: 8px 12px 16px; }
+  .app .qoder-dock .copilot-compose { padding: 8px 10px; }
+  .qoder-composer-box { padding: 9px 10px; border-radius: 16px; }
+  .qoder-shortcut { display: none; }
+  .qoder-welcome h3 { font-size: 19px; }
+}
+@media (max-height: 720px) {
+  .app .qoder-dock .qoder-header { padding-block: 12px; min-height: 66px; }
+  .app .qoder-dock .copilot-compose { padding-block: 8px; }
+  .app .qoder-dock .copilot-compose textarea { min-height: 50px; }
+  .qoder-welcome { padding-block: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .qoder-composer-box, .qoder-send { transition: none; } }

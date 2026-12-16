@@ -103,11 +103,16 @@ export async function startUpdates() {
   } catch (e) { console.warn('update status', e); }
 }
 
-/** The pill in the menu bar; nothing while there is no newer version. */
+/** Always available in the menu bar; opens the existing update flow. */
 export function UpdatePill() {
+  if (!isDesktop() || isBrowserMode()) return null;
   const u = update.value;
-  if (!u) return null;
-  return <button class="update-pill" data-testid="update-pill" title={uiText("BetterSPICE {1} is ready to install", u.version)} onClick={openFound}>{tr("Update")} {u.version}</button>;
+  const checking = step.value.s === 'checking';
+  return <button type="button" class="update-pill" data-testid="update-pill" disabled={checking}
+    title={u ? uiText("BetterSPICE {1} is ready to install", u.version) : tr("Check for updates")}
+    onClick={() => { if (step.peek().s === 'work' || step.peek().s === 'restart') openDialog('update'); else if (u) openFound(); else checkForUpdates(); }}>
+    {u ? `${tr("Update")} ${u.version}` : tr(checking ? 'Checking…' : 'Check for updates')}
+  </button>;
 }
 
 /** How to go back to `v` (the version before the last update), or to any earlier version (null). What the app can do and what

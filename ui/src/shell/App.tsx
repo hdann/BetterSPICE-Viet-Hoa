@@ -5,7 +5,7 @@ import { PhoneNotice } from './PhoneNotice';
 import { Popouts } from '@/panels/scope/Dock';
 import { dockOut, analysisOut } from '@/panels/scope/popout';
 import { Resizer } from '@/shell/Resizer';
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { lazyComponent } from './lazy';
 import { effect } from '@preact/signals';
 import '@/styles/base.css';
@@ -25,6 +25,7 @@ import { showToast } from '@/state/ui';
 import { isDesktop } from '@/agent/desktop';
 import { MenuBar } from './MenuBar';
 import { Toolbar } from './Toolbar';
+import { QoderPanel } from './CopilotPanel';
 import { LiveQualityBanner } from './LiveQualityBanner';
 import { LiveKickNotice } from './LiveKickNotice';
 import { installLiveKick } from '@/state/liveKick';
@@ -70,13 +71,23 @@ import { HeldKeysNotice } from './HeldKeysNotice';
 import { checkHeldAtStart } from './heldKeys';
 import { PanelBoundary, setPanelErrorSink } from './ErrorBoundary';
 import { pushConsole } from '@/state/ui';
+import '@/styles/workbench.css';
 
 registerCoreCommands();
 installGuideKeys();
 // the live view's start-up kick for oscillators that sit balanced (as Simulate's)
 installLiveKick();
 // theme attributes change synchronously, before any canvas redraws
-effect(() => { const el = document.documentElement; el.dataset.ground = theme.value; el.dataset.theme = themeId.value; el.dataset.vcolor = voltageColours.value; });
+effect(() => { const el = document.documentElement; el.dataset.ground = theme.value; el.dataset.theme = themeId.value; el.dataset.vcolor = voltageColours.value; el.style.colorScheme = theme.value; });
+effect(() => {
+  const mode = theme.value;
+  if (!isDesktop() || isBrowserMode()) return;
+  let active = true;
+  void import('@tauri-apps/api/window').then(({ getCurrentWindow }) => {
+    if (active) return getCurrentWindow().setTheme(mode);
+  }).catch(error => console.warn('Could not update window appearance', error));
+  return () => { active = false; };
+});
 // window / taskbar title: the open file and an unsaved-changes dot (the desktop window follows document.title)
 effect(() => { document.title = `${docTitle.value}${docSaved.value ? '' : ' •'} - ${APP_NAME}`; });
 installTestHooks();
@@ -103,6 +114,12 @@ function Center() {
 }
 
 export function App() {
+  const [copilotOpen, setCopilotOpen] = useState<boolean | null>(null);
+  const closeCopilot = () => {
+    setCopilotOpen(false);
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.copilot-toggle')?.focus());
+  };
+  const copilotAvailable = isDesktop() && !isBrowserMode();
   useEffect(() => {
     loadExamples();
     const q = new URLSearchParams(location.search);
@@ -154,12 +171,13 @@ export function App() {
   return (
     <div onDragOver={e => { if (acceptsFiles(e)) { e.preventDefault(); e.dataTransfer!.dropEffect = 'copy'; } }}
       onDrop={e => { if (!acceptsFiles(e)) return; e.preventDefault(); void openDroppedFiles([...(e.dataTransfer?.files ?? [])]); }}
-      class={`app m-${m === 'split' && analysisOut.value ? 'schematic' : m}` + (dockOut.value && (m !== 'split' || analysisOut.value) ? ' dock-out' : '') + hiddenPanes.value.map(p => ' hide-' + p).join('')}>
+      class={`app m-${m === 'split' && analysisOut.value ? 'schematic' : m}` + (dockOut.value && (m !== 'split' || analysisOut.value) ? ' dock-out' : '') + hiddenPanes.value.map(p => ' hide-' + p).join('') + (copilotOpen ? ' copilot-open' : '')}>
       <MenuBar />
-      <Toolbar />
+      <Toolbar copilotOpen={!!copilotOpen} onCopilotToggle={copilotAvailable ? () => setCopilotOpen(!copilotOpen) : undefined} />
       <PanelBoundary name="library" label={tr("The Library")} class="lib"><Library /></PanelBoundary>
       <Center />
       <Side />
+      {copilotAvailable && copilotOpen !== null && <QoderPanel open={copilotOpen} onClose={closeCopilot} />}
       {m === 'split' && !analysisOut.value ? <div class="split-an"><Resizer v="--split-h" edge="top" min={120} max={() => window.innerHeight - 260} label={tr("the split view")} /><PanelBoundary name="analysis" label={tr("The Analysis view")}><AnalysisView /></PanelBoundary></div> : <PanelBoundary name="dock" label={tr("The scope dock")} class="scope"><Dock /></PanelBoundary>}
       <StatusBar />
       <Popouts />

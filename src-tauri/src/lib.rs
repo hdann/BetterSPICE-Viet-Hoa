@@ -35,6 +35,7 @@ mod agent_api;
 mod bugreport; // 1.0.0: Help > Report a problem > Send
 mod browser; // 0.8.2: the app in a web browser (betterspice --browser, View > Open in browser)
 mod commands;
+mod qoder;
 mod desktop;
 mod hotkeys; // 0.7.1: keys another program holds as a global hotkey (Keyboard shortcuts marks them)
 mod import; // AG8: import_file
@@ -72,8 +73,8 @@ fn create_main_window(app: &tauri::AppHandle) -> tauri::Result<()> {
             match tauri::WebviewWindowBuilder::new(&app_, label, tauri::WebviewUrl::External(url))
                 .window_features(features)
                 .title(&app_.package_info().name)
-                .background_color(tauri::window::Color(13, 13, 13, 255))
-                .theme(Some(tauri::Theme::Dark))
+                .background_color(tauri::window::Color(243, 244, 242, 255))
+                .theme(Some(tauri::Theme::Light))
                 .on_document_title_changed(|w, title| {
                     let _ = w.set_title(&title);
                 })
@@ -196,6 +197,12 @@ pub fn run() {
         })
         .on_window_event(desktop::on_window_event)
         .invoke_handler(tauri::generate_handler![
+            qoder::qoder_status,
+            qoder::qoder_connect,
+            qoder::qoder_open_account,
+            qoder::qoder_logout,
+            qoder::qoder_chat,
+            qoder::qoder_models,
             commands::open_file,
             commands::pick_file,
             commands::save_file,

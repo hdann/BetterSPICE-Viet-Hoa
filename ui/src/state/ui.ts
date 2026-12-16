@@ -39,7 +39,7 @@ export const sidePanel = signal<SidePanel>('inspector');
 // from the defaults every time so one test's choice cannot leak into the next.
 const VIEW_KEY = 'bs.view';
 const automated = typeof navigator !== 'undefined' && (navigator.webdriver || (typeof location !== 'undefined' && /[?&]e2e\b/.test(location.search)));
-function savedView(): { theme?: string; themeId?: string; vcolor?: string; look?: string; lookPicked?: boolean } {
+function savedView(): { theme?: string; themeId?: string; vcolor?: string; look?: string; lookPicked?: boolean; studio?: number } {
   if (automated) return {};
   try { return JSON.parse(localStorage.getItem(VIEW_KEY) || '{}') || {}; } catch { return {}; }
 }
@@ -59,7 +59,8 @@ export const THEMES: { id: ThemeId; label: string; base: 'dark' | 'light'; note:
   { id: 'light', label: 'Light', base: 'light', note: 'white panels' },
 ];
 const isThemeId = (t: unknown): t is ThemeId => THEMES.some(x => x.id === t);
-export const themeId = signal<ThemeId>(isThemeId(view0.themeId) ? view0.themeId : view0.theme === 'light' ? 'light' : 'dark');
+// Introduce the light Studio workbench once; subsequent theme choices are retained.
+export const themeId = signal<ThemeId>(automated ? 'dark' : view0.studio !== 1 ? 'light' : isThemeId(view0.themeId) ? view0.themeId : 'light');
 /** the base ground of the theme in use: 'dark' or 'light' */
 export const theme = computed<'dark' | 'light'>(() => THEMES.find(x => x.id === themeId.value)?.base ?? 'dark');
 /** pick a theme (View > Theme, the command palette, the browser viewer's button) */
@@ -76,7 +77,7 @@ export const liveLook = signal<'classic' | 'new'>(lookPicked.peek() && (view0.lo
 export function pickLiveLook(l: 'classic' | 'new') { lookPicked.value = true; liveLook.value = l; }
 rememberPref('viewMode', viewMode, v => v === 'schematic' || v === 'analysis' || v === 'split');
 if (!automated) effect(() => {
-  const v = JSON.stringify({ theme: theme.value, themeId: themeId.value, vcolor: voltageColours.value, look: liveLook.value, ...(lookPicked.value ? { lookPicked: true } : {}) });
+  const v = JSON.stringify({ studio: 1, theme: theme.value, themeId: themeId.value, vcolor: voltageColours.value, look: liveLook.value, ...(lookPicked.value ? { lookPicked: true } : {}) });
   try { localStorage.setItem(VIEW_KEY, v); } catch { /* storage blocked: the choice lasts for this session */ }
 });
 /** Panes the user hid (View > Hide library / inspector / dock), remembered per viewer like the theme. */

@@ -1,7 +1,7 @@
 import { exampleText, language, tr } from '@/locales/language';
 import { commandLabel } from './commandLabels';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { openMenu, viewMode, docTitle, docSaved, followAI, agentSeen, type ViewMode } from '@/state/ui';
+import { openMenu, viewMode, docTitle, docSaved, type ViewMode } from '@/state/ui';
 import { commandsVersion, menuCommands, type Command } from './commands';
 import { Wordmark } from './icons';
 import { UpdatePill } from './Updates';
@@ -157,8 +157,6 @@ export function MenuBar() {
       {MENUS.map(m => <Menu key={m} name={m} />)}
       <div class="right">
         <UpdatePill />
-        {agentSeen.value && <button class={'follow-ai' + (followAI.value ? ' on' : '')} aria-pressed={followAI.value} title={tr("Follow AI: your view follows an AI agent while it works (Ctrl+Shift+F)")}
-          onClick={() => { followAI.value = !followAI.value; }}><i />{tr("Follow AI")}</button>}
         <span class="docname" title={title}>{title} · {isExample ? tr("example (Save as to keep a copy)") : !filePath.value ? tr("not saved") : docSaved.value ? tr("saved") : tr("edited")}</span>
         <div class="viewsw" role="tablist" aria-label={tr("View mode")}>
           {MODES.map(([m, l]) => (

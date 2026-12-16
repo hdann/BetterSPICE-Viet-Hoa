@@ -1,0 +1,9 @@
+{
+  "name": "betterspice-qoder-runtime",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@qoder-ai/qoder-agent-sdk": "1.0.62"
+  }
+}

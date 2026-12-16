@@ -22,6 +22,8 @@ const block = sel => {
 const base = block(':root {');
 const light = { ...base, ...block(':root[data-ground="light"] {') };
 const themes = {
+  dark: base,
+  light,
   graphite: { ...base, ...block(':root[data-ground="dark"][data-theme="graphite"]') },
   slate: { ...base, ...block(':root[data-ground="dark"][data-theme="slate"]') },
   gray: { ...light, ...block(':root[data-ground="light"][data-theme="gray"]') },
@@ -31,7 +33,7 @@ const ratio = (a, b) => L.contrast(hex(a), hex(b));
 const val = (t, k) => { let v = t[k]; for (let i = 0; i < 4 && /^var\(/.test(v); i++) v = t[v.match(/var\((--[\w-]+)\)/)[1]]; return v; };
 
 for (const [name, t] of Object.entries(themes)) {
-  test(`${name}: text, muted text and orange text pass AA on the ground and the panels`, () => {
+  test(`${name}: text, muted text and accent text pass AA on the ground and the panels`, () => {
     for (const bg of ['--ground', '--surface']) {
       assert.ok(ratio(val(t, '--text'), val(t, bg)) >= 4.5, `${name} text on ${bg}`);
       assert.ok(ratio(val(t, '--muted'), val(t, bg)) >= 4.5, `${name} muted on ${bg}: ${ratio(val(t, '--muted'), val(t, bg)).toFixed(2)}`);
@@ -39,7 +41,7 @@ for (const [name, t] of Object.entries(themes)) {
       assert.ok(ratio(val(t, '--faint'), val(t, bg)) >= 4.5, `${name} hint text on ${bg}: ${ratio(val(t, '--faint'), val(t, bg)).toFixed(2)}`);
       for (const k of ['--ok', '--warn', '--danger', '--info-text']) assert.ok(ratio(val(t, k), val(t, '--surface')) >= 4.5, `${name} ${k} on the panels`);
     }
-    assert.ok(ratio('#0D0D0D', val(t, '--accent')) >= 4.5, 'the button label on the orange fill');
+    assert.ok(ratio(val(t, '--on-accent'), val(t, '--accent')) >= 4.5, 'the button label on the accent fill');
     assert.ok(ratio(val(t, '--focus'), val(t, '--ground')) >= 3, `${name} focus outline against the ground: ${ratio(val(t, '--focus'), val(t, '--ground')).toFixed(2)}`);
   });
   test(`${name}: parts, labels and every trace stand out on the canvas and the plots`, () => {

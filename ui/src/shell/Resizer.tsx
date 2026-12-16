@@ -15,11 +15,13 @@ const root = () => document.documentElement;
  *  nothing or push the side panel and status bar off screen; the saved size comes back when the window grows. */
 function fitted(v: string, px: number): number {
   const W = window.innerWidth, H = window.innerHeight;
-  if (v === '--lib-w' || v === '--side-w') {
+  if (v === '--lib-w' || v === '--side-w' || v === '--qoder-w') {
     const other = v === '--lib-w' ? '--side-w' : '--lib-w';
-    const mine = Math.min(px, W * 0.45), theirs = Math.min(sizes[other] ?? (other === '--lib-w' ? 312 : 340), W * 0.45);
+    const maxRatio = v === '--qoder-w' ? 0.5 : 0.45;
+    const minW = v === '--lib-w' ? 200 : v === '--qoder-w' ? 220 : 260;
+    const mine = Math.min(px, W * maxRatio), theirs = Math.min(sizes[other] ?? (other === '--lib-w' ? 312 : 340), W * 0.45);
     const room = W - 320; // the canvas keeps at least 320 px
-    return mine + theirs > room ? Math.max(v === '--lib-w' ? 200 : 260, Math.round((mine * room) / (mine + theirs))) : mine;
+    return mine + theirs > room ? Math.max(minW, Math.round((mine * room) / (mine + theirs))) : mine;
   }
   if (v === '--wave-read-w') return Math.min(px, W * 0.5);
   if (v === '--dock-h' || v === '--split-h' || v === '--meas-h') return Math.max(90, Math.min(px, H - 260));
@@ -56,7 +58,14 @@ export function Resizer({ v, edge, min, max, label }: Props) {
   const horiz = edge === 'left' || edge === 'right';
   const sign = edge === 'right' || edge === 'bottom' ? 1 : -1;
   const clamp = (x: number) => Math.max(min, Math.min(typeof max === 'function' ? max() : max, x));
-  const current = () => { const p = ref.current!.parentElement!.getBoundingClientRect(); return horiz ? p.width : p.height; };
+  const current = () => {
+    const p = ref.current!.parentElement!;
+    const rect = p.getBoundingClientRect();
+    const cs = getComputedStyle(p);
+    return horiz
+      ? rect.width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0)
+      : rect.height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+  };
 
   const down = (e: PointerEvent) => {
     if (e.button !== 0) return;

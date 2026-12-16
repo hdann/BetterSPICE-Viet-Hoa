@@ -1,0 +1,157 @@
+/* Workbench chrome. Canvas and simulation keep their own rendering path. */
+.app {
+  grid-template-rows: 40px 56px minmax(0, 1fr) var(--dock-h, 220px) 28px;
+  background: var(--ground);
+}
+.app.m-analysis { grid-template-rows: 40px 56px minmax(0, 1fr) 0 28px; }
+.app.m-split { grid-template-rows: 40px 56px minmax(0, 1fr) var(--split-h, minmax(0, 1fr)) 28px; }
+.app.hide-dock:not(.m-split), .app.dock-out { grid-template-rows: 40px 56px minmax(0, 1fr) 0 28px; }
+.app .menu { background: var(--surface); padding-inline: 14px; gap: 1px; }
+.app .menu .mark { margin-right: 16px; }
+.app .mbtn { height: 28px; padding-inline: 9px; color: var(--muted); }
+.app .menu .right { gap: 8px; }
+.app .menu .docname { max-width: 200px; font-size: 11px; }
+.app .viewsw { height: 30px; padding: 3px; gap: 2px; border-radius: 8px; background: var(--raised); border: 0; }
+.app .viewsw button { border-radius: 4px; padding-inline: 10px; }
+.app .viewsw button.on { box-shadow: var(--shadow-card); background: var(--surface); color: var(--accent-text); }
+.app .tool { background: var(--surface); padding-inline: 10px; }
+.app .tg { gap: 3px; padding-inline: 8px; height: 36px; }
+.app .tb { height: 34px; width: 34px; border-radius: 6px; }
+.app .run { height: 34px; border-radius: 6px; }
+.app .read small { letter-spacing: .06em; font-size: 10px; }
+.app .read .figure { font-size: 17px; }
+.app .simgrp { height: 36px; border-color: var(--rule); padding-left: 6px; background: var(--ground); }
+.app .simfield { height: 26px; background: var(--surface); }
+.app .simbtn { height: 34px; border-color: var(--rule); border-radius: 0 5px 5px 0; }
+.app .copilot-toggle { height: 34px; }
+
+.app .lib { background: var(--sidebar); }
+.app .lib-h { padding: var(--space-4) var(--space-3); gap: var(--space-3); background: transparent; }
+.app .srch input { height: 38px; background: var(--ground); }
+.app .lib .chip { height: 25px; padding-inline: 9px; font-size: 11px; }
+.app .lib .chip:not(.on) { border-color: transparent; background: var(--ground); }
+.app .cat { width: calc(100% - 16px); min-height: 40px; margin: 3px 8px; padding: 8px 10px; border: 0; border-radius: 6px; }
+.app .cat.open { background: var(--studio-tint); color: var(--accent-text); box-shadow: none; }
+.app .cat .cl { font-size: 13px; font-weight: 500; line-height: 1.4; }
+.app .cat em { max-width: 85px; overflow: hidden; text-overflow: ellipsis; }
+.app .sub { margin: 0 8px 12px; padding: 12px 10px; border: 0; border-radius: var(--radius-card); background: var(--surface); }
+.app .sub h5 { font-size: 11px; letter-spacing: .04em; margin-block: 10px 8px; }
+.app .variants { gap: 8px; }
+.app .var { padding: 10px 4px; min-height: 64px; border: 1px solid transparent; border-radius: 8px; font-size: 11px; line-height: 1.35; background: var(--surface); }
+.app .var:hover, .app .var.on { background: var(--studio-tint); border-color: transparent; box-shadow: none; color: var(--accent-text); }
+.app .mrow { padding: 12px 6px; row-gap: 5px; border-radius: 6px; }
+.app .mrow .d { line-height: 1.5; }
+.app .tag { border-radius: 4px; letter-spacing: 0; }
+
+.app .doctabs { min-height: 40px; padding: 6px 12px; gap: 6px; background: var(--ground); border-bottom: 1px solid var(--rule); }
+.app .doctab { padding-inline: 12px; border-radius: 6px; }
+.app .doctab.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-card); }
+.app .empty-hint { gap: 13px; max-width: min(410px, calc(100% - 40px)); line-height: 1.6; }
+.app .empty-hint b { font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+.app .empty-hint .empty-acts { gap: 8px; margin-top: 6px; }
+.app .empty-hint .btn2 { height: 34px; background: var(--surface); }
+.app .empty-hint kbd { margin-bottom: 3px; }
+.app .side { background: var(--surface); }
+.app .panel { padding: 18px 16px; }
+.app .panel h2 { font-size: 14px; margin-bottom: 16px; }
+.app .scope, .app .analysis { background: var(--ground); }
+.app .scope-h, .app .an-bar { background: var(--surface); }
+.app .scope-h { padding-inline: 12px; gap: 12px; }
+.app .stabs { gap: 14px; }
+.app .stabs button { font-size: 12px; }
+.app .status { background: var(--surface); gap: 16px; padding-inline: 12px; }
+.app .status .diag { border-radius: 4px; }
+.app .status .diag:hover { background: var(--raised); }
+
+.app .copilot-dock { margin: 8px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; }
+.app.copilot-open { --side-w: var(--qoder-w, clamp(340px, 29vw, 440px)); }
+.app .copilot-header { padding: 16px; gap: 12px; }
+.app .copilot-header h2 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+.app .copilot-header span { font-size: 12px; }
+.app .copilot-header .btn2 { font-size: 11px; padding-inline: 8px; }
+.app .copilot-feed { padding: 16px 12px; overscroll-behavior: contain; }
+.app .copilot-turn { gap: 10px; margin-bottom: 20px; }
+.app .copilot-message { padding: 12px; border-radius: var(--radius-card); background: var(--ground); }
+.app .copilot-message:first-child { margin-left: 20px; background: var(--raised); border-color: transparent; }
+.app .copilot-message > b { font-size: 11px; font-weight: 600; color: var(--muted); }
+.app .copilot-message p { margin-top: 7px; line-height: 1.65; }
+.app .copilot-proposal { background: var(--ground); padding: 14px; border-radius: var(--radius-card); line-height: 1.6; }
+.app .copilot-proposal { border-color: var(--rule); }
+.app .copilot-header-actions { display: flex; align-items: center; gap: 8px; }
+.app .copilot-close { width: 28px; height: 28px; font-size: 20px; }
+.app .copilot-compose { padding: 14px 12px; gap: 12px; background: var(--surface); }
+.app .copilot-share { font-size: 11px; line-height: 1.5; gap: 8px; }
+.app .copilot-share input { flex: none; margin-top: 2px; }
+.app .copilot-compose textarea { min-height: 88px; max-height: 24vh; border-radius: 8px; padding: 12px; line-height: 1.6; outline: none; }
+.app .copilot-compose textarea:focus { border-color: var(--accent); }
+.app .copilot-compose .btn2 { height: 32px; }
+.app .copilot-notice { padding: 12px 16px; line-height: 1.6; }
+.app .copilot-error { background: color-mix(in srgb, var(--danger) 8%, var(--surface)); border-bottom: 1px solid var(--rule); }
+.app .copilot-connect { line-height: 1.65; padding: 16px; }
+
+/* Elevated overlays share one depth scale. */
+.drop, .pal, .dlg, .toast { box-shadow: var(--shadow-float); }
+.dlg { border-radius: var(--radius-card); }
+.drop { border-radius: 8px; padding-block: 6px; }
+.drop button { min-height: 34px; }
+.pal { border-radius: var(--radius-card); overflow: hidden; }
+button, input, select, textarea { transition: background-color var(--motion-micro) ease, border-color var(--motion-micro) ease, color var(--motion-micro) ease, box-shadow var(--motion-micro) ease, opacity var(--motion-micro) ease; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button:disabled { cursor: not-allowed; }
+@media (max-width: 1300px) {
+  .app .menu { padding-inline: 8px; }
+  .app .menu .mark { margin-right: 8px; }
+  .app .mbtn { padding-inline: 6px; }
+  .app .menu .docname { display: none; }
+}
+@media (max-width: 1100px) {
+  .app .menu .mark { display: none; }
+  .app .menu .right { gap: 4px; }
+  .app .viewsw button { padding-inline: 7px; }
+  .app.copilot-open { --side-w: var(--qoder-w, 320px); }
+}
+@media (max-height: 720px) {
+  .app .copilot-header { padding-block: 12px; }
+  .app .copilot-compose { padding-block: 10px; gap: 8px; }
+  .app .copilot-compose textarea { min-height: 64px; }
+  .app .empty-hint { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, input, select, textarea { transition: none; }
+  .simspin { animation: none; border-right-color: var(--rule); }
+}
+
+/* Shared control language. Motion does not animate measured layout dimensions. */
+.app .theme-toggle { flex: none; margin-inline: 4px; color: var(--muted); }
+.app .theme-toggle[aria-pressed="true"] { background: var(--studio-tint); color: var(--accent-text); }
+.app .copilot-toggle { border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--text); }
+.app .copilot-toggle.on { background: var(--studio-tint); border-color: transparent; color: var(--accent-text); }
+.app .lib .chip { border-radius: 6px; }
+.app .lib .chip.on { background: var(--studio-tint); border-color: transparent; color: var(--accent-text); }
+.app .srch input { border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); }
+.app .panel h2 { letter-spacing: -.015em; font-weight: 600; }
+.app .copilot-header { border-bottom-color: transparent; }
+.app .copilot-header h2 { letter-spacing: -.025em; }
+.app .scope { border-top: 1px solid var(--rule); }
+.app .empty-hint b { color: var(--text); }
+.update-pill { min-height: 28px; border: 1px solid var(--rule); border-radius: 6px; color: var(--muted); font-weight: 500; }
+.update-pill:hover:not(:disabled) { background: var(--raised); color: var(--text); }
+.btn2 { border-radius: var(--radius-control); }
+.btn2.pri { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+.btn2.pri:hover:not(:disabled) { background: var(--accent-hi); }
+.btn2:active:not(:disabled), .tb:active:not(:disabled) { filter: brightness(.94); }
+.drop, .pal, .dlg, .toast { border: 1px solid var(--rule); }
+.drop { padding: 6px; border-radius: 10px; }
+.drop button { border-radius: 6px; }
+.drop button:hover:not(:disabled), .drop button.hi { background: var(--studio-tint); box-shadow: none; }
+.dlg-h { padding: 24px 24px 16px; }
+.dlg-h h2 { font-weight: 600; letter-spacing: -.025em; }
+.dlg-f { padding: 16px 24px; background: var(--ground); }
+.dlg input:not([type="checkbox"]):not([type="radio"]), .dlg select, .dlg textarea { border-radius: 6px; }
+@supports (backdrop-filter: blur(16px)) {
+  .app .lib { background: color-mix(in srgb, var(--sidebar) 88%, transparent); backdrop-filter: blur(16px); }
+  .drop { background: color-mix(in srgb, var(--surface) 95%, transparent); backdrop-filter: blur(16px); }
+}
+@media (max-height: 720px) {
+  .app:not(.m-analysis):not(.m-split):not(.hide-dock):not(.dock-out) { grid-template-rows: 40px 56px minmax(0, 1fr) var(--dock-h, 180px) 28px; }
+}

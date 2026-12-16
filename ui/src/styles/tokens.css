@@ -1,47 +1,54 @@
 /* BetterSPICE design tokens (Bench layout, Studio colours).
- * Every colour in the UI comes from here. Radii 0 / 2px / pill. Barlow only. No shadows. */
+ * Shared surfaces, typography and interaction tokens for the circuit workbench. */
 :root {
-  --ground: #0D0D0D; --surface: #1A1A1A; --raised: #222222; --rule: #2A2A2A;
-  --text: #FFFFFF; --muted: #888888; --faint: #6E6E6E; /* faint ~3.9:1: hint text on the ground stays legible */
-  --accent: #FF6B00; --accent-hi: #FF8800; --accent-text: #FF6B00; --on-accent: #0D0D0D;
-  --ok: #22C55E; --warn: #F59E0B; --danger: #EF4444; --info: #3B82F6; --info-text: #5B9BFF; --ai: #8B5CF6;
-  --font-sans: Barlow, sans-serif;
-  --radius-flat: 0; --radius-surface: 2px; --radius-pill: 999px;
-  --motion-micro: 150ms; --motion-state: 300ms; --motion-reveal: 500ms;
+  --ground: #1E1E1E; --surface: #252526; --raised: #303032; --rule: #FFFFFF1F;
+  --text: #F5F5F7; --muted: #B5B5BD; --faint: #A0A0AA;
+  --accent: #006DE6; --accent-hi: #0069DF; --accent-text: #70B3FF; --on-accent: #FFFFFF;
+  --ok: #22C55E; --warn: #F59E0B; --danger: #FF6961; --info: #3B82F6; --info-text: #5B9BFF; --ai: var(--accent-text);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+  --radius-flat: 6px; --radius-surface: 10px; --radius-pill: 999px;
+  --radius-control: 6px; --radius-card: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --sidebar: #232325; --studio-accent: var(--accent-text); --studio-tint: #007AFF26; --studio-on-accent: #FFFFFF;
+  --motion-micro: 150ms; --motion-state: 180ms; --motion-reveal: 220ms;
+  --shadow-float: 0 16px 48px #00000055, 0 2px 8px #00000033;
   --ease-move: cubic-bezier(0.34, 0, 0.11, 1);
   /* schematic */
-  --sch-bg: #0D0D0D; --sch-grid: #242424; --sch-body: #D0D0D0;
+  --sch-bg: #1E1E1E; --sch-grid: #303033; --sch-body: #D0D0D0;
   --v-pos: #22C55E; --v-neg: #EF4444; --v-zero: #7A7A7A; --dot: #FFE14D;
-  --sel: #FF8800; --label: #888888; --label-value: #FFFFFF; --led: 239, 68, 68;
-  --scope-bg: #0D0D0D;
+  --sel: #70B3FF; --label: #888888; --label-value: #FFFFFF; --led: 239, 68, 68;
+  --scope-bg: #1E1E1E;
   --tr1: #FFE14D; --tr2: #22C55E; --tr3: #FF6B00; --tr4: #3B82F6; --tr5: #8B5CF6; --tr6: #EF4444;
   /* names some panels use: one meaning each, so every theme sets them */
   --border: var(--rule); --text-dim: var(--muted); --err: var(--danger); --bad: var(--danger);
-  /* keyboard focus outline: the orange, or on a light base the darker text orange (3:1 against the ground) */
-  --focus: var(--accent);
+  /* Visible keyboard focus for both appearance modes. */
+  --focus: #70B3FF;
+  --muted-on-raised: var(--muted);
+  --shadow-card: 0 1px 3px #00000018;
 }
 :root[data-vcolor="design"] { --v-pos: #FF6B00; --v-neg: #3B82F6; --v-zero: #555555; --dot: #FFFFFF; }
 :root[data-ground="light"] {
-  --focus: var(--accent-text);
-  --ground: #F5F5F5; --surface: #FFFFFF; --raised: #FAFAFA; --rule: #E0E0E0; --text: #1A1A1A; --muted: #666666; --faint: #6F6F6F;
-  --accent-text: #BA4E00; --sch-bg: #FAFAFA; --sch-grid: #E0E0E0; --sch-body: #333333; --v-zero: #9A9A9A;
-  --v-pos: #15803D; --v-neg: #D32F2F; --dot: #1A1A1A; --label: #666666; --label-value: #1A1A1A; --scope-bg: #FFFFFF; --sel: #BA4E00;
+  --focus: #0066CC;
+  --ground: #F5F5F7; --surface: #FFFFFF; --raised: #EDEDF0; --rule: #0000001A; --text: #1D1D1F; --muted: #606067; --faint: #6C6C73;
+  --sidebar: #EEEEF1; --studio-accent: var(--accent-text); --studio-tint: #007AFF12; --studio-on-accent: #FFFFFF;
+  --shadow-float: 0 16px 48px #0000001F, 0 2px 8px #0000000D;
+  --accent-text: #0066CC; --sch-bg: #FFFFFF; --sch-grid: #E4E4E9; --sch-body: #333333; --v-zero: #9A9A9A;
+  --v-pos: #15803D; --v-neg: #D32F2F; --dot: #1A1A1A; --label: #666666; --label-value: #1A1A1A; --scope-bg: #FFFFFF; --sel: #0066CC;
   /* status and trace colours readable on white (the dark-theme yellow trace and green / amber text were ~1.3 to 2.3:1) */
-  --ok: #15803D; --warn: #B45309; --danger: #D62323; --info: #2563EB; --info-text: #2563EB; --tr1: #B58900; --tr2: #16A34A; --ai: #7C3AED;
+  --ok: #15803D; --warn: #B45309; --danger: #D62323; --info: #2563EB; --info-text: #2563EB; --tr1: #B58900; --tr2: #16A34A; --tr3: #BC5700; --ai: var(--accent-text);
+  --accent: #006DE6;
+  --accent-hi: #0069DF;
+  --muted-on-raised: var(--muted);
+  --shadow-card: 0 1px 3px #00000008;
 }
-/* Muted text on the raised tiles: plain Dark's #888888 on #222222 is 4.49:1, a hair under AA, and the brand makes #888888 the faintest text, not the
- * exact one, so text on --raised uses #8B8B8B (4.7:1). Every other theme already clears 4.5:1 and keeps its own --muted. */
+/* Raised surfaces inherit each theme's readable secondary text. */
 :root { --muted-on-raised: var(--muted); }
-:root[data-theme="dark"], :root:not([data-theme]):not([data-ground="light"]) { --muted-on-raised: #8B8B8B; }
-/* Themes between the two (0.8.2, View > Theme; Slate after 0.8.2): Graphite is the dark base lifted from near-black, Gray the light base
- * with no white. Each sits on its base ground (data-ground) and is picked by data-theme, so an export in plain Dark or
- * Light (which drops data-theme) and every rule written for the base keep working. #FF6B00 stays the fill, outline,
- * selection and logo colour; orange as text is --accent-text (Gray #A04400, 4.8:1 on its ground). Graphite keeps the
- * dark voltage colours, so the orange-and-blue choice (data-vcolor) still applies there. */
+:root[data-theme="dark"], :root:not([data-theme]):not([data-ground="light"]) { --muted-on-raised: #AAB6C5; }
+/* Optional neutral variants retain their own canvas and trace palettes. */
 :root[data-ground="dark"][data-theme="graphite"] {
   --ground: #1E1E1E; --surface: #282828; --raised: #313131; --rule: #3A3A3A;
   --text: #F0F0F0; --muted: #9E9E9E; --faint: #949494;
-  --danger: #F26464; --info: #4D8EF7; --info-text: #6AA6FF; --ai: #9D7BF8;
+  --danger: #F26464; --info: #4D8EF7; --info-text: #6AA6FF; --ai: var(--accent-text);
   --sch-bg: #1E1E1E; --sch-grid: #2D2D2D; --sch-body: #D4D4D4;
   --label: #9E9E9E; --label-value: #F0F0F0; --scope-bg: #1E1E1E;
   --tr4: #4D8EF7; --tr5: #9D7BF8; --tr6: #F26464;
@@ -54,7 +61,7 @@
 :root[data-ground="dark"][data-theme="slate"] {
   --ground: #202730; --surface: #29313C; --raised: #313943; --rule: #3D444F;
   --text: #EDF0F5; --muted: #A0A8B3; --faint: #989FA9;
-  --danger: #FF6560; --info: #468EFF; --info-text: #59A1FF; --ai: #A77BFF;
+  --danger: #FF6560; --info: #468EFF; --info-text: #59A1FF; --ai: var(--accent-text);
   --sch-bg: #202730; --sch-grid: #2D353E; --sch-body: #D0D5DB; --v-zero: #80878F;
   --label: #A0A8B3; --label-value: #EDF0F5; --scope-bg: #202730;
   --tr4: #468EFF; --tr5: #A77BFF; --tr6: #FF6560;
@@ -62,11 +69,12 @@
 :root[data-ground="light"][data-theme="gray"] {
   --ground: #E0E0E0; --surface: #EBEBEB; --raised: #F2F2F2; --rule: #C4C4C4;
   --text: #161616; --muted: #555555; --faint: #606060;
-  --accent-text: #A04400;
-  --ok: #12703A; --warn: #8F4D08; --danger: #B32020; --info: #1D4ED8; --info-text: #1D4ED8; --ai: #6D28D9;
+  --accent-text: #005AB4;
+  --ok: #12703A; --warn: #8F4D08; --danger: #B32020; --info: #1D4ED8; --info-text: #1D4ED8; --ai: var(--accent-text);
   --sch-bg: #E6E6E6; --sch-grid: #D0D0D0; --sch-body: #2E2E2E;
   --v-pos: #12703A; --v-neg: #B32020; --v-zero: #7A7A7A; --dot: #161616;
-  --sel: #A04400; --label: #555555; --label-value: #161616; --scope-bg: #EDEDED;
+  --sel: #005AB4; --label: #555555; --label-value: #161616; --scope-bg: #EDEDED;
   --tr1: #8A6A00; --tr2: #12703A; --tr3: #B84E00; --tr4: #1D4ED8; --tr5: #6D28D9; --tr6: #B32020;
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; } }
+/* The accent is shared by navigation, chat and controls; traces retain their data colours. */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; } }

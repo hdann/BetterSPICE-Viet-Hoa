@@ -1,4 +1,4 @@
-/* Base element styles. Colours only from tokens.css. Barlow, radii 0 / 2px / pill, hairlines, no shadows. */
+/* Base element styles. Colours, type and surface radii come from tokens.css. */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {

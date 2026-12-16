@@ -5,7 +5,7 @@ import { commandLabel } from './commandLabels';
 import { computed } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import { activeTool, openMenu } from '@/state/ui';
+import { activeTool, openMenu, theme, pickTheme } from '@/state/ui';
 import { getCommand, runCommand, commandsVersion, hotkeyParen, hotkeyOf, type Command } from './commands';
 import { stepValues, analysisProgress } from '@/panels/analysis/engineRun';
 import { showPct } from '@/panels/analysis/timeLeft';
@@ -155,7 +155,7 @@ const COMPACT_BEFORE = 7;
  *  is used all the time. */
 const COMPACT_AT: Record<string, number> = { speed: 9.5 };
 
-export function Toolbar() {
+export function Toolbar({ copilotOpen, onCopilotToggle }: { copilotOpen?: boolean; onCopilotToggle?: () => void }) {
   commandsVersion.value;
   const row = useRef<HTMLDivElement>(null);
   const widths = useRef<Record<string, number>>({});
@@ -212,6 +212,8 @@ export function Toolbar() {
           ? <div key={g.id + '-c'} class={'tg ' + (g.cls ?? '')} data-group={g.id} data-compact="1">{g.compact!.render()}</div>
           : <div key={g.id} class={'tg ' + (g.cls ?? '')} data-group={g.id}>{g.render()}</div>)}
       </div>
+      <button class="tb theme-toggle" type="button" aria-label={tr('Dark mode')} aria-pressed={theme.value === 'dark'} title={tr(theme.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')} onClick={() => pickTheme(theme.value === 'dark' ? 'light' : 'dark')}><Icon name={theme.value === 'dark' ? 'sun' : 'moon'} size={18} /></button>
+      {onCopilotToggle && <button class={`anbtn copilot-toggle${copilotOpen ? ' on' : ''}`} type="button" aria-expanded={copilotOpen} aria-controls={copilotOpen ? 'qoder-panel' : undefined} onClick={onCopilotToggle}>Qoder</button>}
       {hidden.length > 0 && (
         <div class="tool-more">
           <button class="tb" title={tr("More tools")} aria-label={tr("More tools")} aria-expanded={moreOpen} onClick={() => { openMenu.value = moreOpen ? null : '__toolmore'; }}><Icon name="more" /></button>

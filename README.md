@@ -2,6 +2,21 @@
 
 Bản Anh–Việt dựa trên [BetterSPICE của Arwid Vasilev](https://github.com/arwidcool/BetterSPICE).
 
+## BetterSPICE Studio 1.3.0 — giao diện mới và Qoder
+
+Mã nguồn cập nhật nằm trên nhánh [`viet-hoa`](https://github.com/hdann/BetterSPICE-Viet-Hoa/tree/viet-hoa). Giao diện hỗ trợ Sáng/Tối, một màu nhấn xanh dương, bảng chat Qoder, chọn model và đề xuất thao tác lên sơ đồ. Xem [hướng dẫn đầy đủ](docs/STUDIO-QODER.md) và [quy tắc thiết kế](docs/MACOS-DESIGN-SYSTEM.md).
+
+- Bấm **Qoder** để kết nối tài khoản bằng Personal Access Token; không cần tự cài CLI trong bản Windows đã đóng gói runtime.
+- Gõ yêu cầu như **“Tạo mạch đa hài hai LED dùng nguồn 5 V”**. Nhấn **Enter** gửi, **Shift+Enter** xuống dòng. Nếu không chỉ định linh kiện, AI chọn cấu hình phù hợp và nêu giả định.
+- Khi sửa mạch đang có, bật **Gửi kèm tóm tắt sơ đồ**. Xem đề xuất rồi bấm **Áp dụng vào sơ đồ**; kiểm tra kết nối và mô phỏng trước khi sử dụng kết quả.
+- Bộ chọn model nằm cạnh gợi ý phím Enter và nút gửi. Danh sách phụ thuộc tài khoản Qoder; **Tự động** dùng mặc định dịch vụ.
+- Nút mặt trăng/mặt trời cạnh Qoder chuyển Sáng/Tối và ghi nhớ lựa chọn. **Kiểm tra cập nhật** mở luồng kiểm tra phiên bản hiện có.
+- [File hướng dẫn Qoder](https://github.com/hdann/qoder-agent/blob/main/qoder-agent.md) được tải riêng từ GitHub. Sửa file này không cần cài lại ứng dụng.
+
+**Phạm vi hiện tại:** Qoder chưa tự duyệt web, đọc link sơ đồ, nhận ảnh qua panel hoặc nhận kết quả ERC/SPICE tự động. File agent hướng dẫn cách chọn và rà soát mạch; không tự bổ sung các công cụ đó. Không xem một đề xuất hợp lệ là bằng chứng mạch đã hoạt động.
+
+Liên kết tải bên dưới là **bản phát hành công khai 1.0.0-vi.1**, chưa phải bộ cài Studio 1.3.0. Không dùng số phiên bản mã nguồn để suy ra đã có bộ cài công khai tương ứng.
+
 ## Tải và cài đặt cho Windows x64
 
 - **Tải trực tiếp bộ cài `.exe`:** [BetterSPICE-Viet-Hoa-1.0.0-Windows-x64-Setup.exe (v1.0.0-vi.1)](https://github.com/hdann/BetterSPICE-Viet-Hoa/releases/download/v1.0.0-vi.1/BetterSPICE-Viet-Hoa-1.0.0-Windows-x64-Setup.exe) ([trang phát hành](https://github.com/hdann/BetterSPICE-Viet-Hoa/releases/tag/v1.0.0-vi.1))

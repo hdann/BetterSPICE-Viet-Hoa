@@ -30,10 +30,13 @@ bs-cols = { path = "../crates/bs-cols" }
 flate2 = "1"
 bs-update = { path = "../crates/bs-update", features = ["net"] }
 tauri-plugin-single-instance = "2"
+tokio = { version = "1", features = ["sync", "time", "process", "io-util"] }
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier", "json"] }
 
 # test builds only (feature test-dialogs): the WebView2 controller's rasterization scale, for the display scaling test
 # (testdialog.rs scale_webview). The same versions wry already builds, so nothing new is downloaded.
 [target.'cfg(windows)'.dependencies]
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
 webview2-com = { version = "0.39", optional = true }
 windows-core = { version = "0.62", optional = true }
 

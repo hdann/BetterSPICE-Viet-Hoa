@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "appearance",
+  "description": "Allow local BetterSPICE windows to match their title bar to the selected light or dark theme.",
+  "windows": ["main", "popout-*"],
+  "permissions": ["core:window:allow-set-theme"]
+}
